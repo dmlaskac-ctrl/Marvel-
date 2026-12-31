@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Marvel & X-Men" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>Marvel &amp; X-Men — Filmy a Seriály (2000–2026)</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-soft: #121620;
+      --card: #161b26;
+      --card-hover: #1d2433;
+      --border: #262f42;
+      --text: #e8ecf4;
+      --muted: #9aa6be;
+      --accent: #e62429;
+      --accent-soft: rgba(230, 36, 41, 0.16);
+      --series: #6366f1;
+      --series-soft: rgba(99, 102, 241, 0.16);
+      --xmen: #f59e0b;
+      --xmen-soft: rgba(245, 158, 11, 0.16);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.16);
+      --watch: #38bdf8;
+      --watch-soft: rgba(56, 189, 248, 0.16);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f0f3f8;
+      --border: #d8e0ec;
+      --text: #161c28;
+      --muted: #556278;
+      --accent: #d31d22;
+      --accent-soft: rgba(211, 29, 34, 0.1);
+      --series: #4f46e5;
+      --series-soft: rgba(79, 70, 229, 0.1);
+      --xmen: #d97706;
+      --xmen-soft: rgba(217, 119, 6, 0.12);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --watch: #0284c7;
+      --watch-soft: rgba(2, 132, 199, 0.12);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    [data-theme="light"] header {
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    button:hover { background: var(--card-hover); border-color: var(--muted); }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .controls {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="search"], select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input[type="search"] { flex: 1; min-width: 210px; }
+    input[type="search"]:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-bar {
+      width: 140px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--ok);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .next-panel {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .next-panel h3 {
+      margin: 0 0 8px 0;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .next-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .year-section { margin-bottom: 26px; }
+    .year-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .year-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card.seen { border-color: var(--ok); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-film { background: var(--accent-soft); color: var(--accent); }
+    .badge-series { background: var(--series-soft); color: var(--series); }
+    .badge-xmen { background: var(--xmen-soft); color: var(--xmen); }
+    .badge-phase { background: var(--bg-soft); color: var(--muted); border: 1px solid var(--border); }
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-btn {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .mini-btn.on-seen { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .mini-btn.on-watch { background: var(--watch-soft); border-color: var(--watch); color: var(--watch); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.76);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      position: relative;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { margin: 0; font-size: 1.35rem; font-weight: 800; }
+    .modal-close {
+      font-size: 1.1rem;
+      padding: 4px 10px;
+      line-height: 1.2;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .box h4 {
+      margin: 0 0 8px 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .plot-text p { margin: 0 0 8px 0; font-size: 0.92rem; }
+    .plot-text p:last-child { margin-bottom: 0; }
+
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .cast-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .cast-card:hover { border-color: var(--accent); background: var(--card-hover); }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      overflow: hidden;
+    }
+    .avatar-lg {
+      width: 96px;
+      height: 96px;
+      font-size: 1.8rem;
+      border-width: 3px;
+    }
+    .cast-info { min-width: 0; }
+    .cast-actor { font-weight: 700; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cast-role { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .list-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">MCU + X-Men</span>
+        <span>Marvel Filmy &amp; Seriály (2000–2026)</span>
+      </div>
+      <div class="header-actions">
+        <button id="btnGuide" class="primary">Průvodce &amp; Nástroje</button>
+        <button id="btnRandom" title="Náhodný neviděný titul">Náhodný na večer</button>
+        <button id="btnPreload" title="Načíst fotky herců do keše prohlížeče">Přednačíst fotky</button>
+        <button id="btnTheme" title="Přepnout vzhled">Světlý režim</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="controls-row">
+        <input id="searchInput" type="search" placeholder="Hledat film, seriál, herce, postavu nebo komiks..." />
+        <select id="sortSelect" title="Řazení">
+          <option value="release">Podle roku vydání</option>
+          <option value="chrono">Chronologie příběhu</option>
+        </select>
+        <select id="phaseSelect" title="Fáze / éra">
+          <option value="all">Všechny éry a fáze</option>
+          <option value="X-Men">X-Men éra (Fox)</option>
+          <option value="Fáze 1">Fáze 1</option>
+          <option value="Fáze 2">Fáze 2</option>
+          <option value="Fáze 3">Fáze 3</option>
+          <option value="Fáze 4">Fáze 4</option>
+          <option value="Fáze 5">Fáze 5</option>
+          <option value="Fáze 6">Fáze 6</option>
+        </select>
+        <select id="statusSelect" title="Stav sledování">
+          <option value="all">Všechny stavy</option>
+          <option value="seen">Viděno</option>
+          <option value="watch">Chci vidět</option>
+          <option value="unseen">Ještě neviděno</option>
+        </select>
+      </div>
+
+      <div class="controls-row" style="justify-content: space-between;">
+        <div class="chips" id="typeChips">
+          <button class="chip active" data-type="all">Vše</button>
+          <button class="chip" data-type="film">Filmy MCU</button>
+          <button class="chip" data-type="series">Seriály MCU</button>
+          <button class="chip" data-type="xmen">X-Men</button>
+        </div>
+        <div class="chips" id="teamChips">
+          <button class="chip active" data-team="all">Všechny týmy</button>
+          <button class="chip" data-team="Avengers">Avengers</button>
+          <button class="chip" data-team="X-Men">X-Men</button>
+          <button class="chip" data-team="Strážci Galaxie">Strážci Galaxie</button>
+          <button class="chip" data-team="Fantastická čtyřka">Fantastická čtyřka</button>
+          <button class="chip" data-team="Noví Avengers">Noví Avengers / Thunderbolts</button>
+          <button class="chip" data-team="Multiverse / TVA">Multiverse / TVA</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div id="resultCount">Načítám...</div>
+      <div class="progress-wrap">
+        <span id="seenLabel">Viděno: 0 / 0</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <section class="next-panel" id="nextPanel">
+      <h3>Kam pokračovat dál</h3>
+      <div class="next-list" id="nextList"></div>
+    </section>
+
+    <div id="catalog"></div>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal" id="detailContent"></div>
+  </div>
+
+  <div class="modal-backdrop" id="actorModal">
+    <div class="modal" id="actorContent"></div>
+  </div>
+
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Průvodce &amp; Nástroje</h2>
+        <button class="modal-close" onclick="closeModal('guideModal')">✕</button>
+      </div>
+      <div class="tabs" id="guideTabs">
+        <button class="tab-btn active" data-tab="multi-actor">Jeden herec, více rolí</button>
+        <button class="tab-btn" data-tab="multi-char">Jedna postava, více herců</button>
+        <button class="tab-btn" data-tab="cameo">Stálice &amp; Cameo</button>
+        <button class="tab-btn" data-tab="met">Kde se potkali</button>
+        <button class="tab-btn" data-tab="compare">Porovnání 2 titulů</button>
+        <button class="tab-btn" data-tab="crossroads">Křižovatky</button>
+        <button class="tab-btn" data-tab="quiz">Rychlý kvíz</button>
+        <button class="tab-btn" data-tab="backup">Export / Import</button>
+      </div>
+      <div id="guideBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const Store = {
+      get(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+    };
+
+    const STATE = {
+      theme: Store.get("mv_theme", "dark"),
+      seen: Store.get("mv_seen", {}),
+      watch: Store.get("mv_watch", {}),
+      photos: Store.get("mv_photos", {}),
+      type: "all",
+      team: "all",
+      phase: "all",
+      status: "all",
+      sort: "release",
+      query: "",
+      lastItemId: null
+    };
+
+    const ITEMS = [
+      { id: "xmen-1", title: "X-Men", year: 2000, chrono: 10, era: "1990s/2000", type: "xmen", phase: "X-Men", teams: ["X-Men"], crossroad: true, comic: "Uncanny X-Men #1 (1963) & God Loves, Man Kills", adapt: "Volná inspirace", plot: ["V blízké budoucnosti lidstvo zjišťuje, že mezi ním žijí mutanti s nadlidskými schopnostmi. Společnost se rozdělí na ty, kteří chtějí zákon o registraci mutantů, a ty, kteří věří v mírové soužití.", "Profesor Charles Xavier vede školu pro nadané mladíky a tým X-Men, zatímco jeho dávný přítel Magneto chystá útok, který má politické špičky proměnit v mutanty.", "Úvodní kámen celé filmové éry X-Menů, který představil Hugha Jackmana jako Wolverinea a odstartoval moderní vlnu komiksových filmů."], postCredit: "Žádná potitulková scéna (v roce 2000 ještě nebyly standardem).", prev: [], next: ["xmen-2"], cast: [["Hugh Jackman", "Logan / Wolverine"], ["Patrick Stewart", "Charles Xavier / Professor X"], ["Ian McKellen", "Erik Lehnsherr / Magneto"], ["James Marsden", "Scott Summers / Cyclops"], ["Famke Janssen", "Jean Grey"], ["Halle Berry", "Ororo Munroe / Storm"], ["Rebecca Romijn", "Raven Darkhölme / Mystique"]] },
+      { id: "xmen-2", title: "X2: X-Men United", year: 2003, chrono: 11, era: "2003", type: "xmen", phase: "X-Men", teams: ["X-Men"], crossroad: false, comic: "God Loves, Man Kills (1982)", adapt: "Volná inspirace", plot: ["Po pokusu o atentát na prezidenta USA v podání teleportujícího se mutanta Nightcrawlera spustí vláda zátah na Xavierovu školu.", "Plukovník William Stryker odhaluje svou temnou minulost spojenou s projektem Weapon X a s Wolverineovou amnézií.", "X-Mené musí poprvé uzavřít křehké spojenectví s Magnetem a Mystique, aby zastavili stroj Cerebro před vyhubením všech lidí nebo mutantů."], postCredit: "Žádná scéna po titulcích, jen náznak ohnivého tvaru pod vodou v závěru filmu.", prev: ["xmen-1"], next: ["xmen-3"], cast: [["Hugh Jackman", "Logan / Wolverine"], ["Patrick Stewart", "Charles Xavier / Professor X"], ["Ian McKellen", "Erik Lehnsherr / Magneto"], ["Alan Cumming", "Kurt Wagner / Nightcrawler"], ["James Marsden", "Scott Summers / Cyclops"], ["Rebecca Romijn", "Raven Darkhölme / Mystique"], ["Halle Berry", "Ororo Munroe / Storm"]] },
+      { id: "xmen-3", title: "X-Men: Poslední vzdor", year: 2006, chrono: 12, era: "2006", type: "xmen", phase: "X-Men", teams: ["X-Men"], crossroad: false, comic: "The Dark Phoenix Saga & Astonishing X-Men: Gifted", adapt: "Originální mix více sešitů", plot: ["Farmaceutická firma objeví „lék“ na mutaci, což okamžitě vyvolá morální konflikt uvnitř samotných X-Menů i otevřenou válku ze strany Magnetova Bratrstva.", "Současně se z hlubin jezera vrací Jean Grey, ale v jejím nitru se probouzí destruktivní síla Phoenix.", "Film vrcholí bitvou na ostrově Alcatraz a dočasně uzavírá původní trilogii."], postCredit: "V nemocnici se probouzí pacient v kómatu a pozdraví Moiru hlasem Charlese Xaviera.", prev: ["xmen-2"], next: ["xmen-dofp"], cast: [["Hugh Jackman", "Logan / Wolverine"], ["Patrick Stewart", "Charles Xavier / Professor X"], ["Ian McKellen", "Erik Lehnsherr / Magneto"], ["Kelsey Grammer", "Hank McCoy / Beast"], ["Famke Janssen", "Jean Grey / Phoenix"], ["Rebecca Romijn", "Raven Darkhölme / Mystique"]] },
+      { id: "ironman-1", title: "Iron Man", year: 2008, chrono: 20, era: "2010", type: "film", phase: "Fáze 1", teams: ["Avengers"], crossroad: true, comic: "Tales of Suspense #39 (1963) & Iron Man: Extremis", adapt: "Volná inspirace", plot: ["Geniální, ale cynický zbrojař Tony Stark je během prezentace zbraní v Afghánistánu unesen teroristickou skupinou Deset prstenů.", "V zajetí místo rakety postaví obloukový reaktor a první pancéřový oblek Mark I. Po návratu domů mění směr své firmy a zdokonaluje zbroj Iron Mana.", "Když zjistí, že jeho dlouholetý mentor Obadiah Stane prodává zbraně na černém trhu, musí poprvé zasáhnout jako superhrdina. Základní kámen celého MCU."], postCredit: "Nick Fury oslovuje Tonyho Starka s tím, že není jediným superhrdinou na světě, a zmiňuje iniciativu Avengers.", prev: [], next: ["ironman-2", "avengers-1"], cast: [["Robert Downey Jr.", "Tony Stark / Iron Man"], ["Gwyneth Paltrow", "Pepper Potts"], ["Samuel L. Jackson", "Nick Fury"], ["Jon Favreau", "Happy Hogan"]] },
+      { id: "ironman-2", title: "Iron Man 2", year: 2010, chrono: 22, era: "2011", type: "film", phase: "Fáze 1", teams: ["Avengers"], crossroad: false, comic: "Demon in a Bottle & Armor Wars", adapt: "Originální mix více sešitů", plot: ["Celý svět ví, že Tony Stark je Iron Man. Zatímco vláda žádá předání technologie, Tonyho pomalu otravuje palladium v jeho vlastním obloukovém reaktoru.", "Na scénu přichází ruský fyzik Ivan Vanko (Whiplash) a tajná organizace S.H.I.E.L.D. vysílá do Starkových služeb agentku Natashu Romanoff.", "Film rozšiřuje svět Avengers a poprvé představuje Black Widow i War Machine."], postCredit: "Agent Coulson přijíždí do pouště v Novém Mexiku, kde v kráteru leží záhadné kladivo Mjolnir.", prev: ["ironman-1"], next: ["avengers-1"], cast: [["Robert Downey Jr.", "Tony Stark / Iron Man"], ["Scarlett Johansson", "Natasha Romanoff / Black Widow"], ["Samuel L. Jackson", "Nick Fury"], ["Don Cheadle", "James Rhodes / War Machine"]] },
+      { id: "catfa", title: "Captain America: První Avenger", year: 2011, chrono: 1, era: "1942–1945", type: "film", phase: "Fáze 1", teams: ["Avengers"], crossroad: false, comic: "Captain America Comics #1 (1941)", adapt: "Volná inspirace", plot: ["Neduživý, ale nezlomný Steve Rogers je během druhé světové války vybrán do tajného programu znovuzrození a stane se prvním supervojákem.", "S pomocí agentky Peggy Carter a přítele Buckyho Barnese vede boj proti nacistické vědecké divizi HYDRA a jejímu veliteli Red Skullovi.", "Příběh končí obětí v ledu a probuzením v moderním New Yorku o téměř 70 let později."], postCredit: "Nick Fury zadává Stevovi misi k záchraně světa a následuje první upoutávka na Avengers.", prev: [], next: ["avengers-1", "catws"], cast: [["Chris Evans", "Steve Rogers / Captain America"], ["Hayley Atwell", "Peggy Carter"], ["Sebastian Stan", "Bucky Barnes"], ["Samuel L. Jackson", "Nick Fury"]] },
+      { id: "thor-1", title: "Thor", year: 2011, chrono: 21, era: "2011", type: "film", phase: "Fáze 1", teams: ["Avengers"], crossroad: false, comic: "Journey into Mystery #83 (1962)", adapt: "Volná inspirace", plot: ["Arogantní bůh hromu Thor z Asgardu vyvolá bezohledným útokem hrozbu války s Ledovými obry, za což ho otec Odin zbaví moci a vyhostí na Zemi.", "V Novém Mexiku se setkává s astrofyzičkou Jane Fosterovou a učí se pokory, zatímco jeho adoptivní bratr Loki v Asgardu intrikuje o trůn.", "MCU tímto filmem otevírá dveře kosmické a mytologické rovině příběhu."], postCredit: "Doktor Selvig zkoumá Tesseract v podzemí S.H.I.E.L.D.u, přičemž v odrazu zrcadla jeho mysl ovládá Loki.", prev: [], next: ["avengers-1"], cast: [["Chris Hemsworth", "Thor"], ["Tom Hiddleston", "Loki"], ["Samuel L. Jackson", "Nick Fury"]] },
+      { id: "xmen-fc", title: "X-Men: První třída", year: 2011, chrono: 2, era: "1962", type: "xmen", phase: "X-Men", teams: ["X-Men"], crossroad: false, comic: "X-Men #1 (1963) & Hellfire Club", adapt: "Originální mix více sešitů", plot: ["Během kubánské raketové krize v roce 1962 se poprvé potkávají mladý Charles Xavier a Erik Lehnsherr.", "Společně rekrutují první generaci mutantů, aby zastavili Sebastiana Shawa, který chce vyvolat třetí světovou válku.", "Prequel brilantně ukazuje rozpad přátelství mezi Xaviérem a Magnetem."], postCredit: "Bez potitulkové scény.", prev: [], next: ["xmen-dofp"], cast: [["James McAvoy", "Charles Xavier / Professor X"], ["Michael Fassbender", "Erik Lehnsherr / Magneto"], ["Jennifer Lawrence", "Raven Darkhölme / Mystique"]] },
+      { id: "avengers-1", title: "Avengers", year: 2012, chrono: 25, era: "2012", type: "film", phase: "Fáze 1", teams: ["Avengers"], crossroad: true, comic: "The Avengers #1 (1963) & The Ultimates", adapt: "Volná inspirace", plot: ["Loki ukradne Tesseract a chystá se s armádou mimozemských Chitauri podmanit Zemi. Nick Fury je nucen dát dohromady nesourodý tým hrdinů.", "Iron Man, Captain America, Thor, Hulk, Black Widow a Hawkeye nejprve narážejí na vlastní ega, ale po ztrátě agenta Coulsona spojí síly v bitvě o New York.", "Jeden z největších filmových milníků – poprvé propojil několik sólových filmů do jediného velkolepého týmového příběhu."], postCredit: "První pohled na Thanose a bonusová scéna s týmem mlčky pojídajícím shawarmu.", prev: ["ironman-1", "catfa", "thor-1"], next: ["catws", "aou"], cast: [["Robert Downey Jr.", "Tony Stark / Iron Man"], ["Chris Evans", "Steve Rogers / Captain America"], ["Chris Hemsworth", "Thor"], ["Scarlett Johansson", "Natasha Romanoff / Black Widow"], ["Tom Hiddleston", "Loki"], ["Samuel L. Jackson", "Nick Fury"]] },
+      { id: "catws", title: "Captain America: Návrat prvního Avengera", year: 2014, chrono: 30, era: "2014", type: "film", phase: "Fáze 2", teams: ["Avengers"], crossroad: true, comic: "Captain America: The Winter Soldier (2005)", adapt: "Přímá adaptace", plot: ["Steve Rogers se snaží najít své místo v moderním světě a zároveň odhaluje, že uvnitř S.H.I.E.L.D.u od konce války tajně přežívala organizace HYDRA.", "Po útoku záhadného zabijáka Winter Soldiera se Steve s Natashou a novým spojencem Samem Wilsonem (Falcon) musí ukrývat.", "Špionážní thriller, který zásadně otřásl celým MCU a rozbil strukturu S.H.I.E.L.D.u."], postCredit: "Odhalení dvojčat Pietro a Wanda Maximoffových (Quicksilver a Scarlet Witch) v tajné základně HYDRY.", prev: ["catfa", "avengers-1"], next: ["aou", "cw"], cast: [["Chris Evans", "Steve Rogers / Captain America"], ["Scarlett Johansson", "Natasha Romanoff / Black Widow"], ["Sebastian Stan", "Bucky Barnes / Winter Soldier"], ["Anthony Mackie", "Sam Wilson / Falcon"], ["Samuel L. Jackson", "Nick Fury"]] },
+      { id: "gotg-1", title: "Strážci Galaxie", year: 2014, chrono: 31, era: "2014", type: "film", phase: "Fáze 2", teams: ["Strážci Galaxie"], crossroad: false, comic: "Guardians of the Galaxy Vol. 2 (2008)", adapt: "Volná inspirace", plot: ["Dobrodruh Peter Quill alias Star-Lord ukradne tajemnou kouli, po které pase fanatický válečník Ronan i samotný Thanos.", "Ve vězení je nucen spojit síly s mývalem Rocketem, stromovým tvorem Grootem, vražedkyní Gamorou a pomstychtivým Draxem.", "Parta outsiderů nakonec zachrání planetu Xandar a vnese do MCU nezaměnitelný humor a retro soundtrack."], postCredit: "Tancující Baby Groot a cameo Howarda the Ducka u Sběratele.", prev: [], next: ["iw"], cast: [["Chris Pratt", "Peter Quill / Star-Lord"], ["Zoe Saldaña", "Gamora"], ["Karen Gillan", "Nebula"], ["Josh Brolin", "Thanos"]] },
+      { id: "xmen-dofp", title: "X-Men: Budoucí minulost", year: 2014, chrono: 15, era: "1973 / 2023", type: "xmen", phase: "X-Men", teams: ["X-Men", "Multiverse / TVA"], crossroad: true, comic: "Days of Future Past (1981)", adapt: "Přímá adaptace", plot: ["V temné budoucnosti roku 2023 jsou mutanti i lidé téměř vyhubeni nezastavitelnými roboty Sentinely.", "Wolverineovo vědomí je posláno zpět do roku 1973, aby spojil mladého Xaviera a Magneta a zabránil Mystique spáchat klíčový atentát.", "Brilantní propojení původní trilogie a nové generace z První třídy, které zároveň resetuje časovou linii X-Menů."], postCredit: "V dávném Egyptě uctívají davy prvního mutanta En Sabah Nura (Apocalypse) při stavbě pyramid.", prev: ["xmen-3", "xmen-fc"], next: ["dp-wolv"], cast: [["Hugh Jackman", "Logan / Wolverine"], ["Patrick Stewart", "Charles Xavier / Professor X"], ["Ian McKellen", "Erik Lehnsherr / Magneto"], ["James McAvoy", "Charles Xavier (mladý)"], ["Michael Fassbender", "Erik Lehnsherr (mladý)"], ["Jennifer Lawrence", "Raven Darkhölme / Mystique"], ["Evan Peters", "Peter Maximoff / Quicksilver"]] },
+      { id: "aou", title: "Avengers: Age of Ultron", year: 2015, chrono: 35, era: "2015", type: "film", phase: "Fáze 2", teams: ["Avengers"], crossroad: true, comic: "Age of Ultron (2013) & Ultron Unlimited", adapt: "Volná inspirace", plot: ["Tony Stark a Bruce Banner vytvoří mírovou umělou inteligenci Ultron. Ta ale dojde k závěru, že největší hrozbou pro mír je samo lidstvo.", "Do děje výrazně vstupují Wanda a Pietro Maximoffovi a na straně hrdinů se zrodí android Vision nesoucí Kámen mysli.", "Zničení Sokovie má dlouhodobé následky, které přímo vedou k rozpadu týmu v Občanské válce."], postCredit: "Thanos si nasazuje Rukavici nekonečna se slovy: „Tak dobře, udělám to sám.“", prev: ["avengers-1", "catws"], next: ["cw", "iw"], cast: [["Robert Downey Jr.", "Tony Stark / Iron Man"], ["Chris Evans", "Steve Rogers / Captain America"], ["Chris Hemsworth", "Thor"], ["Scarlett Johansson", "Natasha Romanoff / Black Widow"], ["Elizabeth Olsen", "Wanda Maximoff / Scarlet Witch"], ["Paul Bettany", "Vision"], ["Josh Brolin", "Thanos"]] },
+      { id: "antman-1", title: "Ant-Man", year: 2015, chrono: 36, era: "2015", type: "film", phase: "Fáze 2", teams: ["Avengers"], crossroad: false, comic: "Tales to Astonish #27 & The Irredeemable Ant-Man", adapt: "Volná inspirace", plot: ["Zloděj Scott Lang po propuštění z vězení souhlasí s vloupáním do domu vědce Hanka Pyma, které je ve skutečnosti náborem.", "Scott přebírá oblek Ant-Mana umožňující zmenšování na úroveň hmyzu a poprvé nahlédne do subatomární Kvantové říše.", "Kvantová říše se později stane klíčem k cestování časem v Avengers: Endgame."], postCredit: "Hope van Dyne dostává vlastní oblek Wasp; ve druhé scéně Steve a Sam najdou Buckyho.", prev: ["aou"], next: ["cw", "endgame"], cast: [["Paul Rudd", "Scott Lang / Ant-Man"], ["Evangeline Lilly", "Hope van Dyne / Wasp"]] },
+      { id: "cw", title: "Captain America: Občanská válka", year: 2016, chrono: 40, era: "2016", type: "film", phase: "Fáze 3", teams: ["Avengers"], crossroad: true, comic: "Civil War (2006)", adapt: "Volná inspirace", plot: ["Po dalších vedlejších ztrátách během misí OSN prosazuje Sokovijskou dohodu, která má Avengers podřídit mezinárodní kontrole.", "Tony Stark dohodu podporuje, zatímco Steve Rogers ji odmítá a navíc chrání obviněného Buckyho Barnese.", "Rozkol vyústí v legendární bitvu na letišti v Lipsku a přivede do MCU Black Panthera i Spider-Mana."], postCredit: "Bucky jde v Wakandě do kryospánku; Peter Parker doma objevuje hologram Spider-Signalu.", prev: ["aou", "antman-1"], next: ["iw"], cast: [["Chris Evans", "Steve Rogers / Captain America"], ["Robert Downey Jr.", "Tony Stark / Iron Man"], ["Sebastian Stan", "Bucky Barnes / Winter Soldier"], ["Anthony Mackie", "Sam Wilson / Falcon"], ["Paul Rudd", "Scott Lang / Ant-Man"], ["Scarlett Johansson", "Natasha Romanoff / Black Widow"]] },
+      { id: "dp-1", title: "Deadpool", year: 2016, chrono: 16, era: "2016", type: "xmen", phase: "X-Men", teams: ["X-Men"], crossroad: false, comic: "New Mutants #98 & Deadpool Classic", adapt: "Volná inspirace", plot: ["Bývalý voják Wade Wilson onemocní rakovinou a podstoupí experimentální léčbu, která v něm probudí regeneraci, ale znetvoří mu tělo.", "V červeném kostýmu a s neustálým bořením čtvrté stěny se vydává na cestu pomsty proti Ajaxovi.", "Film dokázal, že dospělý a nekorektní humor má v komiksovém žánru obrovský úspěch."], postCredit: "Deadpool v županu paroduje scénu ze snímku Ferris Bueller a oznamuje, že ve dvojce bude Cable.", prev: [], next: ["dp-2"], cast: [["Ryan Reynolds", "Wade Wilson / Deadpool"]] },
+      { id: "dp-2", title: "Deadpool 2", year: 2018, chrono: 17, era: "2018", type: "xmen", phase: "X-Men", teams: ["X-Men"], crossroad: false, comic: "X-Force & Cable & Deadpool", adapt: "Volná inspirace", plot: ["Wade Wilson chrání mladého mutanta Russella před vojákem z budoucnosti Cablem a zakládá tým X-Force.", "Nechybí typický černý humor, nečekané ztráty a cestování časem na konci příběhu."], postCredit: "Deadpool opravuje časovou linii: zachrání Vanessu, zabije svou nepovedenou verzi z X-Men Origins i Ryana Reynoldse před podpisem Green Lantern.", prev: ["dp-1"], next: ["dp-wolv"], cast: [["Ryan Reynolds", "Wade Wilson / Deadpool"], ["Josh Brolin", "Cable"]] },
+      { id: "iw", title: "Avengers: Infinity War", year: 2018, chrono: 50, era: "2018", type: "film", phase: "Fáze 3", teams: ["Avengers", "Strážci Galaxie"], crossroad: true, comic: "The Infinity Gauntlet (1991) & Infinity (2013)", adapt: "Volná inspirace", plot: ["Thanos zahajuje finální tažení za šesti Kameny nekonečna, aby jediným lusknutím vymazal polovinu všeho života ve vesmíru.", "Hrdinové jsou rozděleni do několika front – na planetě Titan i ve Wakandě – a poprvé bojují po boku Strážců Galaxie a Doctora Strange.", "Film končí šokujícím vítězstvím padoucha a zmizením poloviny obsazení."], postCredit: "Nick Fury těsně před rozpadem na prach posílá nouzový signál na pager s logem Captain Marvel.", prev: ["cw", "gotg-1"], next: ["endgame"], cast: [["Robert Downey Jr.", "Tony Stark / Iron Man"], ["Chris Evans", "Steve Rogers / Captain America"], ["Chris Hemsworth", "Thor"], ["Josh Brolin", "Thanos"], ["Scarlett Johansson", "Natasha Romanoff / Black Widow"], ["Sebastian Stan", "Bucky Barnes"], ["Anthony Mackie", "Sam Wilson / Falcon"], ["Letitia Wright", "Shuri"], ["Winston Duke", "M'Baku"], ["Tom Hiddleston", "Loki"]] },
+      { id: "endgame", title: "Avengers: Endgame", year: 2019, chrono: 55, era: "2018–2023", type: "film", phase: "Fáze 3", teams: ["Avengers", "Strážci Galaxie"], crossroad: true, comic: "The Infinity Gauntlet (1991)", adapt: "Originální mix více sešitů", plot: ["Pět let po Thanosově lusknutí se z Kvantové říše náhodně vrací Scott Lang a přináší šanci na záchranu skrze časovou loupež.", "Přeživší Avengers se rozdělují napříč vlastní historií, aby získali Kameny nekonečna a zvrátili katastrofu.", "Velkolepé finále Ságy nekonečna končí obětí Tonyho Starka a předáním štítu Steva Rogerse Samu Wilsonovi."], postCredit: "Žádná scéna, jen ikonický zvuk úderu kladiva do kovu jako pocta prvnímu Iron Manovi.", prev: ["iw", "antman-1"], next: ["wandavision", "loki-1"], cast: [["Robert Downey Jr.", "Tony Stark / Iron Man"], ["Chris Evans", "Steve Rogers / Captain America"], ["Chris Hemsworth", "Thor"], ["Scarlett Johansson", "Natasha Romanoff / Black Widow"], ["Paul Rudd", "Scott Lang / Ant-Man"], ["Josh Brolin", "Thanos"], ["Anthony Mackie", "Sam Wilson / Falcon"], ["Sebastian Stan", "Bucky Barnes"], ["Hayley Atwell", "Peggy Carter"], ["Letitia Wright", "Shuri"]] },
+      { id: "wandavision", title: "WandaVision", year: 2021, chrono: 60, era: "2023", type: "series", phase: "Fáze 4", teams: ["Multiverse / TVA"], crossroad: false, comic: "House of M (2005) & The Vision (2015)", adapt: "Volná inspirace", plot: ["Wanda Maximoff žije zdánlivě dokonalý sitkomový život s Visionem ve městě Westview, ale realita kolem ní se každou dekádou proměňuje.", "Za nostalgií se skrývá hluboký žal a neuvěřitelná magie chaosu, která Wandu přivede až k identitě Scarlet Witch."], postCredit: "Wanda v izolované chatě studuje temnou knihu Darkhold a slyší volání svých synů o pomoc.", prev: ["endgame"], next: ["loki-1"], cast: [["Elizabeth Olsen", "Wanda Maximoff / Scarlet Witch"], ["Paul Bettany", "Vision"], ["Evan Peters", "Ralph Bohner / 'Pietro'"]] },
+      { id: "loki-1", title: "Loki (1. a 2. série)", year: 2021, chrono: 62, era: "Mimo čas (TVA)", type: "series", phase: "Fáze 4", teams: ["Multiverse / TVA"], crossroad: true, comic: "Loki: Agent of Asgard", adapt: "Volná inspirace", plot: ["Varianta Lokiho z roku 2012, která unikla s Tesseractem, je zatčena Úřadem pro časové odchylky (TVA) za narušení Posvátné časové linie.", "Loki postupně odhaluje pravdu o multivesmíru, variantách a rozpadu času, což vyvrcholí jeho obětí jako nového strážce všech časových větví."], postCredit: "Loki se ve druhé sérii stává bohem příběhů a drží větve multivesmíru pohromadě.", prev: ["endgame"], next: ["dp-wolv", "doomsday"], cast: [["Tom Hiddleston", "Loki"]] },
+      { id: "shangchi", title: "Shang-Chi a legenda o deseti prstenech", year: 2021, chrono: 64, era: "2024", type: "film", phase: "Fáze 4", teams: ["Avengers"], crossroad: false, comic: "Master of Kung Fu & Agents of Atlas", adapt: "Volná inspirace", plot: ["Shang-Chi se snaží uniknout stínu svého otce Wenwua, nesmrtelného vůdce organizace Deset prstenů.", "Cesta ho zavede do mystické vesnice Ta Lo, kde přijme své dědictví a ovládne sílu deseti prstenů."], postCredit: "Wong, Bruce Banner a Captain Marvel zkoumají prsteny a zjišťují, že vysílají signál do neznáma.", prev: ["endgame"], next: ["doomsday"], cast: [["Simu Liu", "Shang-Chi"]] },
+      { id: "wf", title: "Black Panther: Wakanda nechť žije", year: 2022, chrono: 66, era: "2025", type: "film", phase: "Fáze 4", teams: ["Avengers"], crossroad: false, comic: "Black Panther: A Nation Under Our Feet", adapt: "Volná inspirace", plot: ["Wakanda truchlí po ztrátě krále T'Chally a zároveň čelí novému nepříteli z hlubin oceánu – vládci podmořského království Talokan, Namorovi.", "Shuri musí překonat hněv i pochybnosti a přijmout plášť nového Black Panthera."], postCredit: "Shuri se na Haiti setkává s Nakiou a zjišťuje, že T'Challa měl syna.", prev: ["endgame"], next: ["doomsday"], cast: [["Letitia Wright", "Shuri / Black Panther"], ["Winston Duke", "M'Baku"], ["Tenoch Huerta Mejía", "Namor"], ["Mabel Cadena", "Namora"]] },
+      { id: "dp-wolv", title: "Deadpool & Wolverine", year: 2024, chrono: 70, era: "Multivesmír / Void", type: "film", phase: "Fáze 5", teams: ["X-Men", "Multiverse / TVA"], crossroad: true, comic: "Deadpool & Cable & Old Man Logan", adapt: "Originální mix více sešitů", plot: ["Úřad TVA vytrhne Wadea Wilsona z poklidného života a oznámí mu, že jeho vesmír po smrti kotvící bytosti (Wolverinea) brzy zanikne.", "Deadpool proto hledá náhradní variantu Wolverinea napříč multivesmírem a spolu končí v pustině Void, kde se potkávají se zapomenutými hrdiny z Fox éry.", "Film definitvně spojuje svět X-Menů a Deadpoola s hlavním MCU."], postCredit: "Ukázka z natáčení potvrzující, že Johnny Storm opravdu řekl všechno, co na něj Wade svedl.", prev: ["dp-2", "xmen-dofp", "loki-1"], next: ["doomsday"], cast: [["Ryan Reynolds", "Wade Wilson / Deadpool"], ["Hugh Jackman", "Logan / Wolverine"], ["Channing Tatum", "Remy LeBeau / Gambit"], ["Chris Evans", "Johnny Storm / Human Torch"]] },
+      { id: "cap-bnw", title: "Captain America: Nový svět", year: 2025, chrono: 72, era: "2026", type: "film", phase: "Fáze 5", teams: ["Avengers"], crossroad: false, comic: "Captain America: Sam Wilson (2015)", adapt: "Volná inspirace", plot: ["Sam Wilson jako nový Captain America se ocitá uprostřed mezinárodního spiknutí kolem čerstvě objeveného kovu adamantia a prezidenta Thaddeuse Rosse.", "Po jeho boku létá nový Falcon Joaquin Torres."], postCredit: "Samuel Sterns ve vězení varuje Sama před přicházejícími kolizemi jiných světů.", prev: ["endgame", "cw"], next: ["doomsday"], cast: [["Anthony Mackie", "Sam Wilson / Captain America"], ["Danny Ramirez", "Joaquin Torres / Falcon"]] },
+      { id: "thunderbolts", title: "Thunderbolts*", year: 2025, chrono: 73, era: "2026", type: "film", phase: "Fáze 5", teams: ["Noví Avengers", "Avengers"], crossroad: true, comic: "Thunderbolts (1997) & Dark Avengers", adapt: "Volná inspirace", plot: ["Skupina antihrdinů a bývalých agentů (Yelena, Bucky, John Walker, Red Guardian, Ghost) je vržena do smrtící pasti a nucena spolupracovat.", "Na scéně se zároveň probouzí nejmocnější bytost projektu Sentry – Bob Reynolds."], postCredit: "O čtrnáct měsíců později zachytí tým signál mezidimenzionální lodi s logem Fantastické čtyřky.", prev: ["cw", "endgame"], next: ["doomsday"], cast: [["Florence Pugh", "Yelena Belova"], ["Sebastian Stan", "Bucky Barnes"], ["Wyatt Russell", "John Walker / U.S. Agent"], ["David Harbour", "Alexei Shostakov / Red Guardian"], ["Hannah John-Kamen", "Ava Starr / Ghost"], ["Lewis Pullman", "Bob Reynolds / Sentry"]] },
+      { id: "f4-first", title: "Fantastická čtyřka: První kroky", year: 2025, chrono: 74, era: "Retro-futuro 1960s", type: "film", phase: "Fáze 6", teams: ["Fantastická čtyřka", "Multiverse / TVA"], crossroad: true, comic: "Fantastic Four #1 (1961) & The Galactus Trilogy", adapt: "Volná inspirace", plot: ["V alternativních retro-futuristických 60. letech první rodina Marvelu chrání Zemi před požíračem světů Galactusem a jeho poslem Silver Surferem.", "Film staví silný základ rodinných vztahů Reeda, Sue, Johnnyho a Bena těsně před jejich vstupem do hlavního multivesmírného konfliktu."], postCredit: "Střih o pár let vpřed: v místnosti se Sue a malým Franklinem stojí záhadná postava v zeleném plášti s maskou v ruce (Doctor Doom).", prev: [], next: ["doomsday"], cast: [["Pedro Pascal", "Reed Richards / Mister Fantastic"], ["Vanessa Kirby", "Sue Storm / Invisible Woman"], ["Joseph Quinn", "Johnny Storm / Human Torch"], ["Ebon Moss-Bachrach", "Ben Grimm / The Thing"], ["Robert Downey Jr.", "Victor von Doom / Doctor Doom"]] },
+      { id: "doomsday", title: "Avengers: Doomsday", year: 2026, chrono: 80, era: "2026 / Multivesmír", type: "film", phase: "Fáze 6", teams: ["Avengers", "Noví Avengers", "Fantastická čtyřka", "X-Men", "Multiverse / TVA"], crossroad: true, comic: "Secret Wars (2015) & Time Runs Out", adapt: "Originální mix více sešitů", plot: ["Největší crossoverová událost roku 2026 (premiéra 18. prosince 2026). Hranice mezi vesmíry se hroutí a na scénu vstupuje Victor von Doom alias Doctor Doom – v tváři pro všechny šokující podoby Tonyho Starka.", "Proti sobě i vedle sebe se v bitvě o přežití celého multivesmíru ocitají původní Avengers, Noví Avengers (Thunderbolts), Fantastická čtyřka, válečníci z Wakandy a Talokanu i legendární tým X-Men.", "Jde o přímý předvoj finálního střetu, který navazuje na události ze seriálu Loki, Deadpool & Wolverine, Thunderbolts* i Fantastické čtyřky."], postCredit: "Příprava na finální fázi kolize realit a osud multivesmíru (Avengers: Secret Wars).", prev: ["loki-1", "dp-wolv", "thunderbolts", "f4-first", "cap-bnw", "wf", "shangchi"], next: [], cast: [["Robert Downey Jr.", "Victor von Doom / Doctor Doom"], ["Chris Evans", "Steve Rogers"], ["Chris Hemsworth", "Thor"], ["Anthony Mackie", "Sam Wilson / Captain America"], ["Paul Rudd", "Scott Lang / Ant-Man"], ["Danny Ramirez", "Joaquin Torres / Falcon"], ["Kathryn Newton", "Cassie Lang"], ["Pedro Pascal", "Reed Richards / Mister Fantastic"], ["Vanessa Kirby", "Sue Storm / Invisible Woman"], ["Joseph Quinn", "Johnny Storm / Human Torch"], ["Ebon Moss-Bachrach", "Ben Grimm / The Thing"], ["Patrick Stewart", "Charles Xavier / Professor X"], ["Ian McKellen", "Erik Lehnsherr / Magneto"], ["James Marsden", "Scott Summers / Cyclops"], ["Kelsey Grammer", "Hank McCoy / Beast"], ["Alan Cumming", "Kurt Wagner / Nightcrawler"], ["Rebecca Romijn", "Raven Darkhölme / Mystique"], ["Channing Tatum", "Remy LeBeau / Gambit"], ["Florence Pugh", "Yelena Belova"], ["Sebastian Stan", "Bucky Barnes"], ["Wyatt Russell", "John Walker / U.S. Agent"], ["David Harbour", "Alexei Shostakov / Red Guardian"], ["Hannah John-Kamen", "Ava Starr / Ghost"], ["Lewis Pullman", "Bob Reynolds / Sentry"], ["Letitia Wright", "Shuri / Black Panther"], ["Winston Duke", "M'Baku"], ["Tenoch Huerta Mejía", "Namor"], ["Mabel Cadena", "Namora"], ["Tom Hiddleston", "Loki"], ["Simu Liu", "Shang-Chi"], ["Hayley Atwell", "Peggy Carter"]] }
+    ];
+
+    function getInitials(name) {
+      return name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+    }
+    function getColor(name) {
+      const palette = ["#e62429", "#4f46e5", "#0284c7", "#d97706", "#059669", "#7c3aed", "#db2777", "#0d9488"];
+      let h = 0;
+      for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % palette.length;
+      return palette[h];
+    }
+
+    async function fetchActorPhoto(actorName) {
+      if (STATE.photos[actorName]) return STATE.photos[actorName];
+      try {
+        const url = "https://en.wikipedia.org/w/api.php?action=query&titles=" + encodeURIComponent(actorName) + "&prop=pageimages&format=json&pithumbsize=240&origin=*";
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
+        const thumb = pages[0] && pages[0].thumbnail ? pages[0].thumbnail.source : null;
+        if (thumb) {
+          STATE.photos[actorName] = thumb;
+          Store.set("mv_photos", STATE.photos);
+        }
+        return thumb;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function createAvatarHTML(actorName, large = false) {
+      const photo = STATE.photos[actorName];
+      const cls = large ? "avatar avatar-lg" : "avatar";
+      if (photo) return `<img class="${cls}" src="${photo}" alt="${actorName}" data-actor="${actorName}" />`;
+      return `<div class="${cls}" data-actor="${actorName}" style="background:${getColor(actorName)}">${getInitials(actorName)}</div>`;
+    }
+
+    function hydrateAvatars(container) {
+      container.querySelectorAll("[data-actor]").forEach(async el => {
+        if (el.tagName === "IMG") return;
+        const name = el.getAttribute("data-actor");
+        const url = await fetchActorPhoto(name);
+        if (url && el.parentNode) {
+          const img = document.createElement("img");
+          img.className = el.className;
+          img.src = url;
+          img.alt = name;
+          img.setAttribute("data-actor", name);
+          el.replaceWith(img);
+        }
+      });
+    }
+
+    function getAllActors() {
+      const map = new Map();
+      ITEMS.forEach(item => item.cast.forEach(([actor, role]) => {
+        if (!map.has(actor)) map.set(actor, []);
+        map.get(actor).push({ item, role });
+      }));
+      return map;
+    }
+
+    function getFilteredItems() {
+      const q = STATE.query.trim().toLowerCase();
+      return ITEMS.filter(item => {
+        if (STATE.type !== "all" && item.type !== STATE.type) return false;
+        if (STATE.phase !== "all" && item.phase !== STATE.phase) return false;
+        if (STATE.team !== "all" && !item.teams.includes(STATE.team)) return false;
+        const isSeen = !!STATE.seen[item.id];
+        const isWatch = !!STATE.watch[item.id];
+        if (STATE.status === "seen" && !isSeen) return false;
+        if (STATE.status === "watch" && !isWatch) return false;
+        if (STATE.status === "unseen" && isSeen) return false;
+        if (q) {
+          const hay = [item.title, item.comic, item.era, item.phase, ...item.teams, ...item.plot, ...item.cast.flat()].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => STATE.sort === "chrono" ? (a.chrono - b.chrono) : (a.year - b.year || a.chrono - b.chrono));
+    }
+
+    function typeBadge(type) {
+      if (type === "series") return `<span class="badge badge-series">Seriál</span>`;
+      if (type === "xmen") return `<span class="badge badge-xmen">X-Men</span>`;
+      return `<span class="badge badge-film">Film MCU</span>`;
+    }
+
+    function renderNextPanel() {
+      const unseen = ITEMS.filter(i => !STATE.seen[i.id]).sort((a, b) => a.chrono - b.chrono);
+      const picks = unseen.slice(0, 4);
+      const el = document.getElementById("nextList");
+      if (!picks.length) {
+        el.innerHTML = `<span style="color:var(--ok);font-size:0.88rem;">Máš vše označené jako viděné!</span>`;
+        return;
+      }
+      el.innerHTML = picks.map(i => `<button class="chip" onclick="openDetail('${i.id}')">${i.title} (${i.year})</button>`).join("");
+    }
+
+    function renderCatalog() {
+      const list = getFilteredItems();
+      const total = ITEMS.length;
+      const seenCount = Object.values(STATE.seen).filter(Boolean).length;
+      document.getElementById("resultCount").textContent = `Zobrazeno: ${list.length} z ${total} titulů`;
+      document.getElementById("seenLabel").textContent = `Viděno: ${seenCount} / ${total}`;
+      document.getElementById("progressFill").style.width = `${Math.round((seenCount / total) * 100)}%`;
+      renderNextPanel();
+      const cat = document.getElementById("catalog");
+      if (!list.length) {
+        cat.innerHTML = `<div class="empty">Žádný titul neodpovídá zvoleným filtrům.</div>`;
+        return;
+      }
+      if (STATE.sort === "chrono") {
+        cat.innerHTML = `<section class="year-section"><h2 class="year-heading">Chronologie příběhu <span class="year-count">${list.length}</span></h2><div class="grid">${list.map(renderCard).join("")}</div></section>`;
+        return;
+      }
+      const byYear = new Map();
+      list.forEach(i => {
+        if (!byYear.has(i.year)) byYear.set(i.year, []);
+        byYear.get(i.year).push(i);
+      });
+      cat.innerHTML = Array.from(byYear.entries()).map(([year, arr]) => `<section class="year-section"><h2 class="year-heading">${year} <span class="year-count">${arr.length}</span></h2><div class="grid">${arr.map(renderCard).join("")}</div></section>`).join("");
+    }
+
+    function renderCard(item) {
+      const isSeen = !!STATE.seen[item.id];
+      const isWatch = !!STATE.watch[item.id];
+      return `<article class="card ${isSeen ? "seen" : ""}" onclick="openDetail('${item.id}')"><div class="card-top"><div class="badges">${typeBadge(item.type)}<span class="badge badge-phase">${item.phase}</span></div><span class="card-sub">${STATE.sort === "chrono" ? item.era : item.year}</span></div><h3 class="card-title">${item.title}</h3><div class="card-sub">${item.comic}</div><div class="card-desc">${item.plot[0]}</div><div class="card-footer" onclick="event.stopPropagation()"><span class="card-sub">${item.cast.length} postav</span><div style="display:flex;gap:5px;"><button class="mini-btn ${isSeen ? "on-seen" : ""}" onclick="toggleSeen('${item.id}')">${isSeen ? "✓ Viděno" : "Viděno"}</button><button class="mini-btn ${isWatch ? "on-watch" : ""}" onclick="toggleWatch('${item.id}')">${isWatch ? "★ V plánu" : "Chci vidět"}</button></div></div></article>`;
+    }
+
+    function toggleSeen(id) {
+      STATE.seen[id] = !STATE.seen[id];
+      if (STATE.seen[id]) STATE.watch[id] = false;
+      Store.set("mv_seen", STATE.seen);
+      Store.set("mv_watch", STATE.watch);
+      renderCatalog();
+    }
+    function toggleWatch(id) {
+      STATE.watch[id] = !STATE.watch[id];
+      Store.set("mv_watch", STATE.watch);
+      renderCatalog();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openDetail(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+      STATE.lastItemId = id;
+      const isSeen = !!STATE.seen[id];
+      const isWatch = !!STATE.watch[id];
+      const prevBtns = (item.prev || []).map(pid => {
+        const p = ITEMS.find(x => x.id === pid);
+        return p ? `<button class="chip" onclick="openDetail('${p.id}')">← ${p.title}</button>` : "";
+      }).join("");
+      const nextBtns = (item.next || []).map(nid => {
+        const n = ITEMS.find(x => x.id === nid);
+        return n ? `<button class="chip" onclick="openDetail('${n.id}')">→ ${n.title}</button>` : "";
+      }).join("");
+      const body = document.getElementById("detailContent");
+      body.innerHTML = `<div class="modal-header"><div><div class="badges" style="margin-bottom:6px;">${typeBadge(item.type)}<span class="badge badge-phase">${item.phase}</span><span class="badge badge-phase">${item.year} • ${item.era}</span></div><h2 class="modal-title">${item.title}</h2></div><button class="modal-close" onclick="closeModal('detailModal')">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><button class="mini-btn ${isSeen ? "on-seen" : ""}" onclick="toggleSeen('${item.id}');openDetail('${item.id}')">${isSeen ? "✓ Označeno jako viděno" : "Označit jako viděno"}</button><button class="mini-btn ${isWatch ? "on-watch" : ""}" onclick="toggleWatch('${item.id}');openDetail('${item.id}')">${isWatch ? "★ V seznamu Chci vidět" : "Přidat do Chci vidět"}</button>${item.teams.map(t => `<span class="badge badge-phase">${t}</span>`).join("")}</div><div class="box plot-text"><h4>O čem to bylo</h4>${item.plot.map(p => `<p>${p}</p>`).join("")}</div><div class="box"><h4>Komiksová předloha (${item.adapt})</h4><p style="margin:0;font-size:0.9rem;"><strong>${item.comic}</strong></p></div>${(prevBtns || nextBtns) ? `<div class="box"><h4>Návaznost v příběhu</h4><div class="chips">${prevBtns}${nextBtns}</div></div>` : ""}<div class="box"><h4>Potitulková scéna</h4><button class="mini-btn" onclick="const el=this.nextElementSibling;el.style.display=el.style.display==='none'?'block':'none'">Zobrazit / skrýt spoiler</button><p style="display:none;margin:8px 0 0 0;font-size:0.9rem;color:var(--muted);">${item.postCredit}</p></div><div class="box"><h4>Hlavní herci a postavy (klikni pro profil a další filmy)</h4><div class="cast-grid">${item.cast.map(([actor, role]) => `<div class="cast-card" onclick="openActor('${actor.replace(/'/g, "\\'")}')">${createAvatarHTML(actor)}<div class="cast-info"><div class="cast-actor">${actor}</div><div class="cast-role">${role}</div></div></div>`).join("")}</div></div>`;
+      openModal("detailModal");
+      hydrateAvatars(body);
+    }
+
+    function openActor(actorName) {
+      const roles = [];
+      ITEMS.forEach(item => item.cast.forEach(([a, r]) => { if (a === actorName) roles.push({ item, role: r }); }));
+      const body = document.getElementById("actorContent");
+      body.innerHTML = `<div class="modal-header"><div style="display:flex;align-items:center;gap:14px;">${createAvatarHTML(actorName, true)}<div><h2 class="modal-title">${actorName}</h2><div class="card-sub">Účinkuje v ${roles.length} titulech v této databázi</div></div></div><div style="display:flex;gap:6px;">${STATE.lastItemId ? `<button class="mini-btn" onclick="closeModal('actorModal')">← Zpět</button>` : ""}<button class="modal-close" onclick="closeModal('actorModal')">✕</button></div></div><div class="box"><h4>Filmografie v MCU &amp; X-Men</h4>${roles.map(({ item, role }) => `<div class="list-item" style="cursor:pointer;" onclick="closeModal('actorModal');openDetail('${item.id}')"><div><strong>${item.title}</strong> <span class="card-sub">(${item.year})</span><br/><span class="card-sub">Postava: ${role}</span></div>${typeBadge(item.type)}</div>`).join("")}</div>`;
+      openModal("actorModal");
+      hydrateAvatars(body);
+    }
+
+    function renderGuideTab(tab) {
+      document.querySelectorAll("#guideTabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      const body = document.getElementById("guideBody");
+      const actorsMap = getAllActors();
+      if (tab === "multi-actor") {
+        const multi = [["Robert Downey Jr.", "Tony Stark / Iron Man (MCU) & Victor von Doom / Doctor Doom (Avengers: Doomsday)"], ["Chris Evans", "Steve Rogers / Captain America (MCU) & Johnny Storm / Human Torch (Deadpool & Wolverine)"], ["Josh Brolin", "Thanos (MCU) & Cable (Deadpool 2)"], ["Evan Peters", "Peter Maximoff / Quicksilver (X-Men) & Ralph Bohner (WandaVision)"]];
+        body.innerHTML = multi.map(([a, desc]) => `<div class="list-item" style="cursor:pointer;" onclick="closeModal('guideModal');openActor('${a}')"><div><strong>${a}</strong><div class="card-sub">${desc}</div></div><span class="badge badge-phase">Otevřít profil</span></div>`).join("");
+      } else if (tab === "multi-char") {
+        const list = [["Charles Xavier / Professor X", "Patrick Stewart (původní X-Men, Doomsday) & James McAvoy (První třída, Budoucí minulost)"], ["Erik Lehnsherr / Magneto", "Ian McKellen (původní X-Men, Doomsday) & Michael Fassbender (První třída, Budoucí minulost)"], ["Raven Darkhölme / Mystique", "Rebecca Romijn (původní X-Men, Doomsday) & Jennifer Lawrence (První třída, Budoucí minulost)"]];
+        body.innerHTML = list.map(([c, desc]) => `<div class="list-item"><div><strong>${c}</strong><div class="card-sub">${desc}</div></div></div>`).join("");
+      } else if (tab === "cameo") {
+        const top = Array.from(actorsMap.entries()).map(([actor, arr]) => ({ actor, count: arr.length })).sort((a, b) => b.count - a.count).slice(0, 12);
+        body.innerHTML = top.map(x => `<div class="list-item" style="cursor:pointer;" onclick="closeModal('guideModal');openActor('${x.actor.replace(/'/g, "\\'")}')"><strong>${x.actor}</strong><span class="badge badge-film">${x.count}× v databázi</span></div>`).join("");
+      } else if (tab === "met") {
+        const opts = Array.from(actorsMap.keys()).sort().map(a => `<option value="${a}">${a}</option>`).join("");
+        body.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"><select id="metA">${opts}</select><select id="metB">${opts}</select><button class="primary" onclick="calcMet()">Najít společné tituly</button></div><div id="metOut"></div>`;
+        document.getElementById("metA").value = "Hugh Jackman";
+        document.getElementById("metB").value = "Ryan Reynolds";
+        calcMet();
+      } else if (tab === "compare") {
+        const opts = ITEMS.map(i => `<option value="${i.id}">${i.title} (${i.year})</option>`).join("");
+        body.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"><select id="cmpA">${opts}</select><select id="cmpB">${opts}</select><button class="primary" onclick="calcCompare()">Porovnat</button></div><div id="cmpOut"></div>`;
+        document.getElementById("cmpA").value = "endgame";
+        document.getElementById("cmpB").value = "doomsday";
+        calcCompare();
+      } else if (tab === "crossroads") {
+        body.innerHTML = ITEMS.filter(i => i.crossroad).map(i => `<div class="list-item" style="cursor:pointer;" onclick="closeModal('guideModal');openDetail('${i.id}')"><div><strong>${i.title}</strong> (${i.year})<div class="card-sub">${i.phase} • ${i.teams.join(", ")}</div></div>${typeBadge(i.type)}</div>`).join("");
+      } else if (tab === "quiz") {
+        renderQuiz(body);
+      } else if (tab === "backup") {
+        const data = JSON.stringify({ seen: STATE.seen, watch: STATE.watch });
+        body.innerHTML = `<p class="card-sub">Zkopíruj tento kód pro přenos seznamu <strong>Viděno / Chci vidět</strong> na jiné zařízení:</p><textarea id="backupArea" rows="5" style="width:100%;margin-bottom:8px;">${data}</textarea><div style="display:flex;gap:8px;"><button class="primary" onclick="importBackup()">Importovat z pole</button><button onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('backupArea').value)">Kopírovat</button></div><div id="backupMsg" class="card-sub" style="margin-top:8px;"></div>`;
+      }
+    }
+
+    function calcMet() {
+      const a = document.getElementById("metA").value;
+      const b = document.getElementById("metB").value;
+      const common = ITEMS.filter(i => i.cast.some(c => c[0] === a) && i.cast.some(c => c[0] === b));
+      document.getElementById("metOut").innerHTML = common.length ? common.map(i => `<div class="list-item" style="cursor:pointer;" onclick="closeModal('guideModal');openDetail('${i.id}')"><strong>${i.title}</strong> (${i.year})</div>`).join("") : `<div class="card-sub">V této databázi nemají společný titul.</div>`;
+    }
+
+    function calcCompare() {
+      const A = ITEMS.find(i => i.id === document.getElementById("cmpA").value);
+      const B = ITEMS.find(i => i.id === document.getElementById("cmpB").value);
+      const setB = new Set(B.cast.map(c => c[0]));
+      const shared = A.cast.map(c => c[0]).filter(x => setB.has(x));
+      document.getElementById("cmpOut").innerHTML = `<div class="box"><h4>Společní herci (${shared.length})</h4><div class="chips">${shared.length ? shared.map(s => `<span class="badge badge-film">${s}</span>`).join("") : "Žádní společní herci"}</div></div><div class="box"><h4>Komiksové kořeny</h4><div class="card-sub"><strong>${A.title}:</strong> ${A.comic}</div><div class="card-sub" style="margin-top:4px;"><strong>${B.title}:</strong> ${B.comic}</div></div>`;
+    }
+
+    function renderQuiz(container) {
+      const pool = ITEMS.filter(i => i.cast.length > 0);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const [actor, role] = pick.cast[Math.floor(Math.random() * pick.cast.length)];
+      const allActors = Array.from(getAllActors().keys()).filter(a => a !== actor);
+      const options = [actor];
+      while (options.length < 4 && allActors.length) {
+        const idx = Math.floor(Math.random() * allActors.length);
+        options.push(allActors.splice(idx, 1)[0]);
+      }
+      options.sort(() => Math.random() - 0.5);
+      container.innerHTML = `<div class="box"><h4>Který herec ztvárnil postavu: <span style="color:var(--accent);">${role}</span> (${pick.title})?</h4><div style="display:grid;gap:8px;margin-top:10px;">${options.map(o => `<button onclick="checkQuiz(this, ${o === actor})">${o}</button>`).join("")}</div><div style="margin-top:12px;"><button class="primary" onclick="renderQuiz(document.getElementById('guideBody'))">Další otázka</button></div></div>`;
+    }
+
+    function checkQuiz(btn, ok) {
+      btn.style.borderColor = ok ? "var(--ok)" : "var(--accent)";
+      btn.style.background = ok ? "var(--ok-soft)" : "var(--accent-soft)";
+    }
+
+    function importBackup() {
+      try {
+        const parsed = JSON.parse(document.getElementById("backupArea").value);
+        if (parsed.seen) STATE.seen = parsed.seen;
+        if (parsed.watch) STATE.watch = parsed.watch;
+        Store.set("mv_seen", STATE.seen);
+        Store.set("mv_watch", STATE.watch);
+        renderCatalog();
+        document.getElementById("backupMsg").textContent = "Úspěšně importováno!";
+      } catch (e) {
+        document.getElementById("backupMsg").textContent = "Neplatný JSON formát.";
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => { STATE.query = e.target.value; renderCatalog(); });
+    document.getElementById("sortSelect").addEventListener("change", e => { STATE.sort = e.target.value; renderCatalog(); });
+    document.getElementById("phaseSelect").addEventListener("change", e => { STATE.phase = e.target.value; renderCatalog(); });
+    document.getElementById("statusSelect").addEventListener("change", e => { STATE.status = e.target.value; renderCatalog(); });
+    document.querySelectorAll("#typeChips .chip").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("#typeChips .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); STATE.type = btn.dataset.type; renderCatalog();
+    }));
+    document.querySelectorAll("#teamChips .chip").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("#teamChips .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); STATE.team = btn.dataset.team; renderCatalog();
+    }));
+    document.getElementById("btnGuide").addEventListener("click", () => { renderGuideTab("multi-actor"); openModal("guideModal"); });
+    document.querySelectorAll("#guideTabs .tab-btn").forEach(btn => btn.addEventListener("click", () => renderGuideTab(btn.dataset.tab)));
+    document.getElementById("btnRandom").addEventListener("click", () => {
+      const unseen = ITEMS.filter(i => !STATE.seen[i.id]);
+      const src = unseen.length ? unseen : ITEMS;
+      openDetail(src[Math.floor(Math.random() * src.length)].id);
+    });
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      STATE.theme = STATE.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", STATE.theme);
+      document.getElementById("btnTheme").textContent = STATE.theme === "dark" ? "Světlý režim" : "Tmavý režim";
+      Store.set("mv_theme", STATE.theme);
+    });
+    document.getElementById("btnPreload").addEventListener("click", async e => {
+      const btn = e.target;
+      const actors = Array.from(getAllActors().keys());
+      let done = 0;
+      btn.textContent = `Načítám 0/${actors.length}...`;
+      for (const a of actors) { await fetchActorPhoto(a); done++; btn.textContent = `Načítám ${done}/${actors.length}...`; }
+      btn.textContent = "Fotky načteny ✓";
+      setTimeout(() => { btn.textContent = "Přednačíst fotky"; }, 2500);
+    });
+    ["detailModal", "actorModal", "guideModal"].forEach(id => {
+      document.getElementById(id).addEventListener("click", e => { if (e.target.id === id) closeModal(id); });
+    });
+
+    document.documentElement.setAttribute("data-theme", STATE.theme);
+    document.getElementById("btnTheme").textContent = STATE.theme === "dark" ? "Světlý režim" : "Tmavý režim";
+    renderCatalog();
+  </script>
+</body>
+</html>
